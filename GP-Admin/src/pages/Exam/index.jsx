@@ -338,7 +338,7 @@ const TopicListPage = () => {
 
           {/* Table + Filters */}
           <Card className='shadow-sm border-none'>
-            <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4'>
+            <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4'>            
               <Input
                 allowClear
                 className='sm:max-w-xs'
@@ -347,8 +347,10 @@ const TopicListPage = () => {
                 value={search}
                 maxLength={255}
                 onChange={(e) => {
+                  const sanitized =e.target.value.replace(/[^a-zA-Z0-9 ,.\-_:]/g, '');
+
                   setPage(1);
-                  setSearch(e.target.value);
+                  setSearch(sanitized);
                 }}
               />
 
