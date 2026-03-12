@@ -10,7 +10,7 @@ RUN apk add --no-cache curl bash coreutils && \
 
 # Copy script khởi tạo
 COPY init-minio.sh /init-minio.sh
-RUN chmod +x /init-minio.sh
+RUN sed -i 's/\r$//' /init-minio.sh && chmod +x /init-minio.sh
 
 ENTRYPOINT ["/init-minio.sh"]
 # Chạy script khi container start

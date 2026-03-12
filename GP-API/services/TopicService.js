@@ -6,6 +6,7 @@ const {
   Part,
   Topic,
   Section,
+  User,
 } = require('../models');
 const { Op } = require('sequelize');
 const { TOPIC_STATUS } = require('../helpers/constants');
@@ -87,6 +88,7 @@ const createTopic = async (req) => {
     const newTopic = await Topic.create({
       Name,
       Status: validStatuses.includes(Status) ? Status : finalStatus,
+      CreatedBy: req.user?.userId || null,
     });
     return {
       status: 201,
@@ -162,6 +164,16 @@ const getTopicWithRelations = async (req, res) => {
       where: { ID: topicId },
 
       include: [
+        {
+          model: User,
+          as: 'creator',
+          attributes: ['ID', 'firstName', 'lastName'],
+        },
+        {
+          model: User,
+          as: 'updater',
+          attributes: ['ID', 'firstName', 'lastName'],
+        },
         {
           model: Section,
           as: 'Sections',
@@ -341,7 +353,10 @@ async function updateTopic(req, res) {
       };
     }
     
-    await topic.update(updatedTopicData);
+    await topic.update({
+      ...updatedTopicData,
+      UpdatedBy: req.user?.userId || null,
+    });
 
     return {
       status: 200,
